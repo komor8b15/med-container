@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>鋁合金藥瓶全系列等比例尺寸與裝藥量示意圖</title>
+<style>
+  :root {
+    --scale: 2.8px; /* 1mm = 2.8px */
+    --bg: #f3f5f8;
+    --card: #ffffff;
+    --metal: linear-gradient(90deg, #aeb4bc 0%, #e1e5ea 35%, #ffffff 50%, #cbd0d8 80%, #99a0aa 100%);
+    --cavity: #2d3136;
+    --primary: #1a73e8;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: #202124;
+    margin: 0;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .container {
+    width: 100%;
+    max-width: 960px;
+  }
+  h1 {
+    font-size: 18px;
+    margin: 0 0 6px 0;
+    text-align: center;
+  }
+  .sub {
+    font-size: 12px;
+    color: #5f6368;
+    text-align: center;
+    margin-bottom: 14px;
+  }
+  /* 藥物圖例與切換控制列 */
+  .controls {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 14px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    margin-bottom: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    font-size: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e8eaed;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+  button {
+    border: 1px solid #dadce0;
+    background: #fff;
+    color: #3c4043;
+    padding: 7px 14px;
+    border-radius: 99px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  button.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  /* 藥品真實比例造型 */
+  .pill-ritalin {
+    width: calc(7 * var(--scale));
+    height: calc(7 * var(--scale));
+    border-radius: 50%;
+    background: #ffffff;
+    border: 1px solid #9aa0a6;
+    box-sizing: border-box;
+    flex-shrink: 0;
+  }
+  .pill-apo {
+    width: calc(7 * var(--scale));
+    height: calc(7 * var(--scale));
+    border-radius: 50%;
+    background: #8ab4f8;
+    border: 1px solid #4285f4;
+    box-sizing: border-box;
+    flex-shrink: 0;
+  }
+  .pill-la {
+    width: calc(6.3 * var(--scale));
+    height: calc(18 * var(--scale));
+    border-radius: 99px;
+    background: linear-gradient(180deg, #fbbc04 50%, #ffffff 50%);
+    border: 1px solid #b08d00;
+    box-sizing: border-box;
+    flex-shrink: 0;
+  }
+  /* 分區標題 */
+  .section-title {
+    font-size: 14px;
+    font-weight: 700;
+    margin: 16px 0 8px 4px;
+    color: #3c4043;
+  }
+  /* 展示網格 */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+    gap: 12px;
+  }
+  .card {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 14px 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border: 2px solid transparent;
+  }
+  .card.target {
+    border-color: var(--primary);
+    background: #f8fbff;
+  }
+  .badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 99px;
+    background: #e8eaed;
+    margin-bottom: 10px;
+  }
+  .card.target .badge {
+    background: #d2e3fc;
+    color: #174ea6;
+  }
+  .bottle-area {
+    height: 330px; /* 對齊最高113mm瓶身 */
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    width: 100%;
+    border-bottom: 1px dashed #dadce0;
+    padding-bottom: 10px;
+  }
+  .ring {
+    width: calc(13 * var(--scale));
+    height: calc(5 * var(--scale));
+    border: 2px solid #80868b;
+    border-radius: 50%;
+    margin-bottom: -3px;
+  }
+  .cap {
+    background: var(--metal);
+    border: 1px solid #70757a;
+    border-bottom: 3px solid #202124;
+    border-radius: 5px 5px 0 0;
+    box-sizing: border-box;
+  }
+  .body-shell {
+    background: var(--metal);
+    border: 1px solid #70757a;
+    border-top: none;
+    border-radius: 0 0 5px 5px;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    padding-bottom: 3px;
+  }
+  .cavity {
+    background: var(--cavity);
+    border-radius: 0 0 3px 3px;
+    display: flex;
+    flex-wrap: wrap-reverse;
+    align-content: flex-start;
+    justify-content: center;
+    gap: 1.5px;
+    padding: 2px;
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+  .info {
+    margin-top: 10px;
+    text-align: center;
+    width: 100%;
+  }
+  .dim {
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .inner-dim {
+    font-size: 11px;
+    color: #5f6368;
+    margin-bottom: 6px;
+  }
+  .cap-box {
+    background: #f1f3f4;
+    border-radius: 8px;
+    padding: 6px;
+    font-size: 11.5px;
+    line-height: 1.45;
+  }
+  .card.target .cap-box {
+    background: #e8f0fe;
+  }
+  .warn-text {
+    color: #c5221f;
+    font-weight: 700;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>喬尚鋁合金隨身藥瓶 (1～10號) 等比例裝藥模擬</h1>
+  <div class="sub">所有瓶身外徑、內徑與藥品皆按真實毫米 (mm) 等比例繪製</div>
+
+  <div class="controls">
+    <div class="legend">
+      <div class="legend-item"><div class="pill-la"></div><span>利長能長效 10mg 膠囊 (約 6.3×18mm)</span></div>
+      <div class="legend-item"><div class="pill-apo"></div><span>安保美喜 10mg 藍錠 (直徑 7mm)</span></div>
+      <div class="legend-item"><div class="pill-ritalin"></div><span>利他能短效 10mg 白錠 (直徑 7mm)</span></div>
+    </div>
+    <div class="btn-group">
+      <button class="active" onclick="setMode('mix', this)">模擬：每日混合 (1長效+2短效/組)</button>
+      <button onclick="setMode('la', this)">模擬：全放利長能膠囊</button>
+      <button onclick="setMode('tab', this)">模擬：全放安保/利他能圓錠</button>
+    </div>
+  </div>
+
+  <div class="section-title">短款區 (1～5 號，適合放口袋)</div>
+  <div class="grid" id="short-grid"></div>
+
+  <div class="section-title">長款細管區 (6～10 號，長度接近打火機或筆)</div>
+  <div class="grid" id="long-grid"></div>
+</div>
+
+<script>
+// 依據賣場截圖真實數據建立資料庫 (單位: mm)
+const bottles = [
+  { id: 1, name: "編號 1 (12元)", outW: 14, outH: 48, inW: 11.4, inH: 35, group: "short", target: false,
+    capLA: "約 1～2 顆", capTab: "約 10～12 顆", capMix: "1 顆膠囊 + 2～3 顆圓錠", note: "直徑太窄，膠囊易卡住" },
+  { id: 2, name: "編號 2 (15元)", outW: 17, outH: 48, inW: 14.4, inH: 35, group: "short", target: false,
+    capLA: "約 3～4 顆", capTab: "約 16～20 顆", capMix: "2 顆膠囊 + 4～6 顆圓錠", note: "剛好可立放膠囊" },
+  { id: 3, name: "編號 3 (25元)", outW: 17, outH: 60, inW: 14.4, inH: 47, group: "short", target: false,
+    capLA: "約 5～6 顆", capTab: "約 22～28 顆", capMix: "3 顆膠囊 + 6～8 顆圓錠", note: "平頭掛孔款，較修長" },
+  { id: 4, name: "編號 4 ★打算買 (30元)", outW: 22, outH: 52, inW: 18.5, inH: 39, group: "short", target: true,
+    capLA: "約 7～9 顆", capTab: "約 28～35 顆", capMix: "4～5 天份 (4膠囊+8圓錠)", note: "內徑夠寬，利長能可直放或斜放不卡" },
+  { id: 5, name: "編號 5 ★打算買 (30元)", outW: 27, outH: 42, inW: 24.7, inH: 29, group: "short", target: true,
+    capLA: "約 8～10 顆", capTab: "約 35～42 顆", capMix: "5～6 天份 (5膠囊+10圓錠)", note: "內徑超寬，手指好拿，但口袋較鼓" },
+  { id: 6, name: "編號 6 (20元)", outW: 11, outH: 86, inW: 8.5, inH: 73, group: "long", target: false,
+    capLA: "約 3 顆 (只能直排)", capTab: "約 18～22 顆", capMix: "2 顆膠囊 + 6 顆圓錠", note: "內徑僅8.5mm，只能單顆排隊" },
+  { id: 7, name: "編號 7 (30元)", outW: 17, outH: 97, inW: 14.4, inH: 84, group: "long", target: false,
+    capLA: "約 10～12 顆", capTab: "約 45～50 顆", capMix: "6～7 天份", note: "太長，坐下時口袋會頂到" },
+  { id: 8, name: "編號 8 (35元)", outW: 19, outH: 87, inW: 16.3, inH: 74, group: "long", target: false,
+    capLA: "約 12～14 顆", capTab: "約 50～60 顆", capMix: "7～8 天份", note: "長度與打火機相當" },
+  { id: 9, name: "編號 9 (40元)", outW: 25, outH: 89, inW: 21.5, inH: 76, group: "long", target: false,
+    capLA: "約 20～24 顆", capTab: "約 85～100 顆", capMix: "12～14 天份", note: "體積大，適合放包包" },
+  { id: 10, name: "編號 10 (45元)", outW: 25, outH: 113, inW: 21.5, inH: 100, group: "long", target: false,
+    capLA: "約 28～32 顆", capTab: "約 110+ 顆", capMix: "兩週以上份量", note: "巨無霸款，不適合放褲袋" }
+];
+
+let currentMode = 'mix';
+
+function renderPills(b, mode) {
+  let html = '';
+  // 依據內徑與內高計算視覺模擬顆數
+  const colsTab = Math.max(1, Math.floor(b.inW / 7.2));
+  const rowsTab = Math.max(1, Math.floor(b.inH / 7.2));
+  const colsLA = Math.max(1, Math.floor(b.inW / 6.8));
+  const rowsLA = Math.max(1, Math.floor(b.inH / 18.5));
+
+  if (mode === 'la') {
+    const count = colsLA * rowsLA;
+    for (let i = 0; i < count; i++) html += '<div class="pill-la"></div>';
+  } else if (mode === 'tab') {
+    const count = colsTab * rowsTab;
+    for (let i = 0; i < count; i++) {
+      html += (i % 2 === 0) ? '<div class="pill-apo"></div>' : '<div class="pill-ritalin"></div>';
+    }
+  } else {
+    // 混合模式：先放膠囊再補圓錠
+    const laCount = Math.max(1, Math.floor(colsLA * Math.max(1, rowsLA - 0.5)));
+    for (let i = 0; i < laCount; i++) html += '<div class="pill-la"></div>';
+    const remH = Math.max(0, b.inH - (Math.ceil(laCount / colsLA) * 18.5));
+    const tabCount = colsTab * Math.floor(remH / 7.2);
+    for (let i = 0; i < tabCount; i++) {
+      html += (i % 2 === 0) ? '<div class="pill-apo"></div>' : '<div class="pill-ritalin"></div>';
+    }
+  }
+  return html;
+}
+
+function renderAll() {
+  const shortGrid = document.getElementById('short-grid');
+  const longGrid = document.getElementById('long-grid');
+  shortGrid.innerHTML = '';
+  longGrid.innerHTML = '';
+
+  bottles.forEach(b => {
+    const capH = b.outH - b.inH - 2;
+    const bodyH = b.inH + 2;
+    let statText = '';
+    if (currentMode === 'la') statText = `利長能膠囊: <strong>${b.capLA}</strong>`;
+    else if (currentMode === 'tab') statText = `安保/利他能圓錠: <strong>${b.capTab}</strong>`;
+    else statText = `混合約可裝: <strong>${b.capMix}</strong>`;
+
+    const card = document.createElement('div');
+    card.className = `card ${b.target ? 'target' : ''}`;
+    card.innerHTML = `
+      <div class="badge">${b.name}</div>
+      <div class="bottle-area">
+        <div class="ring"></div>
+        <div class="cap" style="width: calc(${b.outW} * var(--scale)); height: calc(${capH} * var(--scale));"></div>
+        <div class="body-shell" style="width: calc(${b.outW} * var(--scale)); height: calc(${bodyH} * var(--scale));">
+          <div class="cavity" style="width: calc(${b.inW} * var(--scale)); height: calc(${b.inH} * var(--scale));">
+            ${renderPills(b, currentMode)}
+          </div>
+        </div>
+      </div>
+      <div class="info">
+        <div class="dim">外徑 ${b.outW} × 高 ${b.outH} mm</div>
+        <div class="inner-dim">內徑 ${b.inW} mm ｜ 內深約 ${b.inH} mm</div>
+        <div class="cap-box">
+          ${statText}<br>
+          <span style="color:#5f6368; font-size:11px;">${b.note}</span>
+        </div>
+      </div>
+    `;
+    if (b.group === 'short') shortGrid.appendChild(card);
+    else longGrid.appendChild(card);
+  });
+}
+
+function setMode(mode, btn) {
+  currentMode = mode;
+  document.querySelectorAll('.btn-group button').forEach(el => el.classList.remove('active'));
+  btn.classList.add('active');
+  renderAll();
+}
+
+renderAll();
+</script>
+</body>
+</html>
